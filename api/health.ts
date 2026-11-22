@@ -1,4 +1,4 @@
-import { healthHandler } from '../server/handlers';
+import { healthHandler } from '../server/handlers.js';
 
 /**
  * Vercel Serverless Function — GET /api/health

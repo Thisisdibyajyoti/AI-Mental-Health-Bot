@@ -1,4 +1,4 @@
-import { chatHandler } from '../server/handlers';
+import { chatHandler } from '../server/handlers.js';
 
 /**
  * Vercel Serverless Function — POST /api/chat
