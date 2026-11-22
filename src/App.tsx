@@ -31,6 +31,7 @@ import { BreathingModal } from './components/BreathingModal';
 import { SOSModal } from './components/SOSModal';
 import { AddJournalModal } from './components/AddJournalModal';
 import { AuthModal } from './components/AuthModal';
+import { OnboardingModal, OnboardingDetails } from './components/OnboardingModal';
 
 import { API_BASE } from './lib/speech';
 
@@ -63,6 +64,11 @@ export default function App() {
   const [isSOSOpen, setIsSOSOpen] = useState(false);
   const [isAddJournalOpen, setIsAddJournalOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+
+  // First-run setup: Serene asks for name, date of birth and gender once.
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(
+    () => localStorage.getItem('serene_onboarded') !== 'true',
+  );
 
   // Chat service status. `null` means "unknown / could not check".
   const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);
@@ -220,6 +226,20 @@ export default function App() {
     }));
   };
 
+  // Save the first-run answers and remember that setup is done on this device.
+  const handleCompleteOnboarding = ({ name, dateOfBirth, gender }: OnboardingDetails) => {
+    setUserProfile((prev) => ({
+      ...prev,
+      name,
+      dateOfBirth,
+      gender,
+      pronouns: gender === 'female' ? 'She/Her' : gender === 'male' ? 'He/Him' : 'They/Them',
+      joinedDate: new Date().toLocaleDateString([], { month: 'long', year: 'numeric' }),
+    }));
+    localStorage.setItem('serene_onboarded', 'true');
+    setIsOnboardingOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-[#020617] text-slate-300 font-['Be_Vietnam_Pro'] antialiased flex flex-col selection:bg-indigo-500/30 selection:text-white relative overflow-x-hidden">
       {/* Background ambient radial glows for Sleek Interface theme */}
@@ -309,6 +329,11 @@ export default function App() {
       </div>
 
       {/* Global Interactive Modals */}
+      <OnboardingModal
+        isOpen={isOnboardingOpen}
+        onComplete={handleCompleteOnboarding}
+      />
+
       <BreathingModal
         isOpen={isBreathingOpen}
         onClose={() => setIsBreathingOpen(false)}

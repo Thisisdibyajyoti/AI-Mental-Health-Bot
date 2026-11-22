@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
               spa
             </span>
             <span className="font-bold text-2xl tracking-tight text-white font-['Plus_Jakarta_Sans'] group-hover:text-indigo-200 transition-colors">
-              Serene
+              Serene.ai
             </span>
           </button>
         </div>

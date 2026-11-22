@@ -7,6 +7,8 @@ export interface UserProfile {
   email: string;
   pronouns: string;
   gender: string;
+  /** ISO date (YYYY-MM-DD), used to keep Serene's tone age-appropriate. */
+  dateOfBirth: string;
   joinedDate: string;
   streakDays: number;
   badge: string;

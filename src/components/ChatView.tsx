@@ -140,7 +140,7 @@ export const ChatView: React.FC<ChatViewProps> = ({
             />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white font-['Plus_Jakarta_Sans']">Serene AI Companion</h2>
+            <h2 className="text-sm font-bold text-white font-['Plus_Jakarta_Sans']">Serene.ai</h2>
             <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Always listening & supportive</span>

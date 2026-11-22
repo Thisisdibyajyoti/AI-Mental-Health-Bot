@@ -5,6 +5,7 @@ export const initialUserProfile: UserProfile = {
   email: 'alex.chen@example.com',
   pronouns: 'They/Them',
   gender: 'non-binary',
+  dateOfBirth: '',
   joinedDate: 'March 2024',
   streakDays: 14,
   badge: 'Mindful Member',

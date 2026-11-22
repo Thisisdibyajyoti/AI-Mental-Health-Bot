@@ -227,6 +227,18 @@ async function generateReply(
   throw lastError;
 }
 
+/** Age in whole years from an ISO date of birth, or null when absent/invalid. */
+function ageFromDateOfBirth(dateOfBirth: unknown): number | null {
+  if (typeof dateOfBirth !== 'string' || !dateOfBirth) return null;
+  const dob = new Date(dateOfBirth);
+  if (Number.isNaN(dob.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - dob.getFullYear();
+  const monthDiff = now.getMonth() - dob.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < dob.getDate())) age -= 1;
+  return age >= 0 && age < 130 ? age : null;
+}
+
 /** Streaming chat is planned; Phase 1 ships a correct, honest JSON endpoint. */
 export async function chatHandler(req: IncomingMessage, res: ServerResponse): Promise<void> {
   applyCors(res);
@@ -278,6 +290,17 @@ export async function chatHandler(req: IncomingMessage, res: ServerResponse): Pr
   const userName = userProfile?.name || 'friend';
   const pronouns = userProfile?.pronouns || 'they/them';
   const preferences = userProfile?.contentPreferences?.join(', ') || 'General Well-being';
+  const age = ageFromDateOfBirth(userProfile?.dateOfBirth);
+  const gender = typeof userProfile?.gender === 'string' && userProfile.gender ? userProfile.gender : null;
+
+  // Only the details the user actually provided are passed on; nothing is assumed.
+  const profileFacts = [
+    age !== null ? `age ${age}` : null,
+    gender ? `gender: ${gender}` : null,
+  ].filter(Boolean);
+  const profileLine = profileFacts.length
+    ? `\nKnown details — ${profileFacts.join(', ')}. Use these only to pitch your tone and examples appropriately; never stereotype, never infer a diagnosis, and never mention that you were told them.`
+    : '';
 
   const scopeInstruction = `SCOPE — you only ever help with mental health and emotional wellbeing: how the user is feeling, coping, stress, anxiety, low mood, sleep, relationships, self-esteem, grief, and habits that affect wellbeing.
 - If the user asks for anything else — code or tech help, homework, essays, maths, translations, news, facts, shopping, travel, money, business, or general trivia — do not answer it, not even partially. Say briefly and warmly that it is outside what you can help with, then invite them back to how they are feeling.
@@ -289,7 +312,7 @@ export async function chatHandler(req: IncomingMessage, res: ServerResponse): Pr
     : '';
 
   const systemInstruction = `You are Serene, an empathetic, calm, and supportive digital mental health companion.
-Your user's name is ${userName} (pronouns: ${pronouns}). Preferred focus areas: ${preferences}.
+Your user's name is ${userName} (pronouns: ${pronouns}). Preferred focus areas: ${preferences}.${profileLine}
 
 ${scopeInstruction}${crisisInstruction}
 

@@ -64,7 +64,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <div className="space-y-2">
               <h2 className="text-3xl font-bold text-white font-['Plus_Jakarta_Sans']">
-                Welcome to Serene
+                Welcome to Serene.ai
               </h2>
               <p className="text-sm text-slate-400">
                 A safe, gentle digital sanctuary just for you to talk, reflect, and grow.
