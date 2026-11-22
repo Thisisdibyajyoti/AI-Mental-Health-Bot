@@ -129,6 +129,48 @@ Create a `.env` file in the project root. **Never commit keys.**
 
 A template is provided in [.env.example](file:///d:/Projects/AI-Mental-Health-Bot-main/.env.example).
 
+### Deploying to Vercel
+
+The frontend is static, but chat and voiceover run as serverless functions in
+[api/](file:///d:/Projects/AI-Mental-Health-Bot-main/api) and need the server-side keys.
+
+`.env*` is gitignored, so **your local keys are never uploaded**. Setting them in `.env`
+only affects `npm run dev`. Production reads them from Vercel.
+
+1. Open your project on Vercel → **Settings → Environment Variables**.
+2. Add these for the **Production** environment (add `Preview` too if you use preview URLs):
+
+   | Name | Value |
+   |---|---|
+   | `GEMINI_API_KEY` | your chat key |
+   | `ELEVENLABS_API_KEY` | your voiceover key |
+   | `TEXT_MODEL` | optional, defaults to `gemini-3.5-flash` |
+   | `ELEVENLABS_VOICE_ID` | optional, overrides the default voice |
+   | `ELEVENLABS_TTS_MODEL` | optional, defaults to `eleven_multilingual_v2` |
+
+   Use the exact names above — no trailing spaces, no surrounding quotes, and make sure
+   you are in the same project you are visiting.
+
+3. **Redeploy.** Environment variables are read when a deployment is created, so an
+   existing deployment keeps the old (empty) values until you build again:
+   **Deployments → ⋯ → Redeploy**, or push a new commit.
+
+4. Verify. Open `https://<your-app>.vercel.app/api/health` — it must report the services
+   as configured:
+
+   ```json
+   {"status":"ok","services":{"chat":true,"voiceover":true,"voiceAgent":false}}
+   ```
+
+   If `chat` or `voiceover` is `false`, the key is not reaching the function — re-check
+   the variable name and scope, then redeploy. If the URL returns `404 NOT_FOUND`, the
+   functions were not deployed (check the project's Root Directory and that `api/` is
+   committed on the deployed branch).
+
+Voiceover requests generate audio on demand, so [vercel.json](file:///d:/Projects/AI-Mental-Health-Bot-main/vercel.json)
+raises the function timeout (`functions.maxDuration`) — otherwise long clips can be cut
+off by the default limit.
+
 ### API endpoints
 
 - `GET /api/health` — reports service status and which keys are configured (`{ status, services: { chat, voiceover, voiceAgent }, textModel, voiceModel, voiceAgentModel }`).
