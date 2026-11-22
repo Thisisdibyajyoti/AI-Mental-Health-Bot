@@ -2,7 +2,7 @@
 
 A calm, dark-themed "digital sanctuary" that helps people check in with their mood, journal their reflections, explore wellbeing content, and talk (by text or voice) with a supportive AI companion.
 
-Live demo: https://serene-ai.vercel.app/
+Live demo: [https://serene-ai.vercel.app/](https://serene-ai-nu.vercel.app/)
 
 > Serene is an AI companion, **not a substitute for professional care**. If you are in crisis, contact your local emergency services or a helpline immediately (see [Crisis Resources](#crisis-resources-coming-soon) below).
 
