@@ -184,6 +184,15 @@ export async function healthHandler(_req: IncomingMessage, res: ServerResponse):
     textModel: process.env.TEXT_MODEL || DEFAULT_TEXT_MODEL,
     voiceModel: process.env.ELEVENLABS_TTS_MODEL || DEFAULT_TTS_MODEL,
     voiceAgentModel: process.env.VOICE_MODEL || null,
+    // Deployment provenance. Vercel injects these, so this tells you exactly
+    // which build and environment answered — a stale deployment or a key scoped
+    // to Preview instead of Production becomes obvious instead of guesswork.
+    deployment: {
+      environment: process.env.VERCEL_ENV || 'local',
+      url: process.env.VERCEL_URL || null,
+      commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
+      branch: process.env.VERCEL_GIT_COMMIT_REF || null,
+    },
   });
 }
 
